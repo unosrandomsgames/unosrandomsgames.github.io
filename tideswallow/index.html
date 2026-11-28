@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideswallow · Tragamar — UnosRandomsGames</title>
+<meta name="description" content="Tideswallow (Tragamar): steer a storm waterspout, swallow the sea and keep your champion standing. Coming soon to iOS and Android.">
+<meta property="og:title" content="Tideswallow · Tragamar">
+<meta property="og:description" content="Steer a storm waterspout, swallow the sea and keep your champion standing. Coming soon to iOS and Android.">
+<meta property="og:image" content="https://unosrandomsgames.github.io/tideswallow/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://unosrandomsgames.github.io/tideswallow/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tideswallow · Tragamar">
+<meta name="twitter:description" content="Steer a storm waterspout, swallow the sea and keep your champion standing.">
+<meta name="twitter:image" content="https://unosrandomsgames.github.io/tideswallow/img/og.jpg">
+<meta name="theme-color" content="#07141c">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #07141c;
+    --panel: #0d2430;
+    --teal: #37d7e6;
+    --teal-2: #1a9fb3;
+    --bolt: #ffd65a;
+    --foam: #eef8f8;
+    --muted: #9dbcc4;
+    --line: rgba(55, 215, 230, 0.28);
+    --line-2: rgba(157, 188, 196, 0.30);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; padding: 0 16px; color: var(--foam);
+    background:
+      radial-gradient(900px 520px at 70% -8%, rgba(55, 215, 230, 0.18), transparent 60%),
+      linear-gradient(180deg, #0f2c3a 0%, var(--bg) 42%, #040b10 100%) fixed,
+      var(--bg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 22px 0 64px; }
+  a { color: var(--teal); }
+  a:hover { color: var(--bolt); }
+  h1, h2, h3 { line-height: 1.2; }
+
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; flex-wrap: wrap; }
+  .topbar > a { text-decoration: none; color: var(--muted); }
+  .topbar > a:hover { color: var(--teal); }
+  .langsw button {
+    background: transparent; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px;
+    padding: 4px 12px; font: inherit; cursor: pointer; margin-left: 4px;
+  }
+  .langsw button[aria-pressed="true"] { color: var(--bg); background: var(--teal); border-color: var(--teal); font-weight: 700; }
+
+  .hero {
+    position: relative; overflow: hidden; margin-top: 16px; border-radius: 22px;
+    border: 1px solid var(--line);
+    background: radial-gradient(120% 90% at 85% 10%, #164556 0%, #0c2532 55%, #06121a 100%);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+    display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 12px;
+  }
+  .hero::before { /* remolino */
+    content: ""; position: absolute; left: 30%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(55, 215, 230, 0.10) 40deg, transparent 90deg,
+      rgba(55, 215, 230, 0.08) 180deg, transparent 230deg, rgba(55, 215, 230, 0.10) 300deg, transparent 360deg);
+    border-radius: 50%; animation: spin 24s linear infinite; pointer-events: none;
+  }
+  .hero::after { /* destello de rayo */
+    content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(255, 214, 90, 0.10);
+    opacity: 0; animation: flash 7s infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes flash { 0%, 90%, 100% { opacity: 0; } 91% { opacity: 1; } 92% { opacity: 0.2; } 93% { opacity: 0.8; } 95% { opacity: 0; } }
+  .hero-text { position: relative; z-index: 1; padding: 36px 8px 36px 32px; }
+  .hero-text img.icon { width: 112px; height: 112px; border-radius: 26px; display: block;
+    box-shadow: 0 0 0 1px var(--line), 0 0 40px rgba(55, 215, 230, 0.40); }
+  .hero h1 { margin: 18px 0 0; font-size: clamp(40px, 8vw, 74px); font-weight: 800; letter-spacing: 0.01em;
+    color: var(--foam); text-shadow: 0 2px 0 #0a3a46, 0 0 28px rgba(55, 215, 230, 0.5); }
+  .hero .alt { margin: 4px 0 0; color: var(--muted); font-size: 15px; letter-spacing: 0.04em; }
+  .hero .sub { margin: 14px 0 0; font-size: clamp(17px, 2.3vw, 21px); color: #d9eef0; max-width: 30em; }
+  .soon { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .soon .label { font-weight: 800; color: var(--bg); background: linear-gradient(90deg, var(--bolt), #f0a93a);
+    border-radius: 999px; padding: 6px 14px; letter-spacing: 0.02em; }
+  .chip { border: 1px solid var(--teal-2); color: var(--foam); border-radius: 999px; padding: 5px 14px; font-size: 14px;
+    background: rgba(7, 20, 28, 0.6); }
+  .hero-art { position: relative; z-index: 1; margin: 0; padding: 24px 24px 24px 0; display: flex; justify-content: center; }
+  .hero-art img { width: 100%; max-width: 340px; height: auto; aspect-ratio: 720 / 1280; object-fit: cover; display: block;
+    border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 40px rgba(55, 215, 230, 0.18); }
+
+  .story { text-align: center; font-size: clamp(18px, 2.5vw, 22px); max-width: 40em; margin: 44px auto 0; color: #d9eef0; }
+  .story em { color: var(--bolt); font-style: normal; font-weight: 700; }
+
+  .section-title { text-align: center; margin: 56px 0 6px; font-size: clamp(24px, 4vw, 32px); color: var(--foam); }
+  .section-sub { text-align: center; color: var(--muted); margin: 0 0 22px; }
+
+  .card { background: linear-gradient(180deg, rgba(16, 42, 56, 0.92), rgba(10, 28, 38, 0.92));
+    border: 1px solid var(--line-2); border-radius: 16px; padding: 20px; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .step .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(55, 215, 230, 0.12); border: 2px solid var(--teal); color: var(--teal); font-weight: 800; }
+  .step h3 { margin: 10px 0 6px; color: var(--teal); font-size: 19px; }
+  .step p { margin: 0; }
+
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding: 6px 4px 16px; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; }
+  .shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: center; }
+  .shots img { height: min(460px, 72vh); width: auto; aspect-ratio: 540 / 960; display: block; border-radius: 16px;
+    border: 1px solid var(--line-2); background: var(--panel); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+  .shots figcaption { text-align: center; color: var(--muted); font-size: 14px; margin-top: 8px; max-width: 240px; margin-inline: auto; }
+
+  .intro-video { display: flex; justify-content: center; }
+  .intro-video video { width: min(320px, 100%); height: auto; aspect-ratio: 444 / 960; border-radius: 22px;
+    border: 1px solid var(--line); background: #000; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 40px rgba(55, 215, 230, 0.18); }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; }
+  .feature .k { font-size: 32px; font-weight: 800; color: var(--bolt); line-height: 1; }
+  .feature h3 { margin: 8px 0 4px; color: var(--foam); font-size: 19px; }
+  .feature p { margin: 0; color: #cfe2e6; }
+
+  details { border-bottom: 1px solid var(--line-2); padding: 12px 0; }
+  details:last-child { border-bottom: 0; }
+  details summary { cursor: pointer; font-weight: 700; }
+  details p { margin: 8px 0 0; color: var(--muted); }
+
+  .contact { text-align: center; margin-top: 40px; }
+  .contact p { margin: 6px 0; }
+  .socials { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+  .socials a { border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 14px; text-decoration: none; color: var(--foam); }
+  .socials a:hover { border-color: var(--teal); color: var(--teal); }
+  .muted { color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 40px; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { padding: 28px 22px 4px; }
+    .hero-text img.icon { width: 88px; height: 88px; border-radius: 20px; }
+    .hero-art { padding: 8px 22px 26px; }
+    .hero-art img { max-width: 300px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero::before, .hero::after { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a href="../">← UnosRandomsGames</a>
+    <div class="langsw" role="group" aria-label="Language">
+      <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-text">
+      <img class="icon" src="icon.png" alt="" width="112" height="112">
+      <h1 data-i18n="title">Tideswallow</h1>
+      <p class="alt" data-i18n="alt">Tragamar in Spanish</p>
+      <p class="sub" data-i18n="tagline">Steer a storm waterspout, swallow the sea and keep your champion standing.</p>
+      <div class="soon">
+        <span class="label" data-i18n="soon">Coming soon</span>
+        <span class="chip">iOS</span>
+        <span class="chip">Android</span>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <img src="img/hero-en.jpg" data-src-en="img/hero-en.jpg" data-src-es="img/hero-es.jpg" alt="" width="720" height="1280" data-i18n-alt="heroAlt">
+    </figure>
+  </section>
+
+  <p class="story" data-i18n="story">You are a <em>demigod of the winds</em>. From a rock on the shore your champion raises her staff, the storm comes down from the sky and a waterspout touches the sea. Swallow the wreckage, strike the creatures of the deep with lightning, and never let your champion fall.</p>
+
+  <h2 class="section-title" data-i18n="howTitle">How to play</h2>
+  <p class="section-sub" data-i18n="howSub">Every expedition, four steps</p>
+  <div class="steps">
+    <div class="card step"><span class="n">1</span><h3 data-i18n="s1t">Swallow the sea</h3><p data-i18n="s1p">Guide the waterspout with your thumb: planks, barrels, chests and whole ships. The more you swallow, the bigger it grows.</p></div>
+    <div class="card step"><span class="n">2</span><h3 data-i18n="s2t">Read the tide</h3><p data-i18n="s2p">Low tide uncovers chests and strands pirates. High tide brings the shamans' ships to drain your spout.</p></div>
+    <div class="card step"><span class="n">3</span><h3 data-i18n="s3t">Defend the beach</h3><p data-i18n="s3p">Creatures rise from the deep and walk to the shore. One tap and you land on the sand with staff, bolts and gales.</p></div>
+    <div class="card step"><span class="n">4</span><h3 data-i18n="s4t">Bring the loot home</h3><p data-i18n="s4p">Back in Port Galerna, merge chests, craft abilities from scroll pages and get ready for the next isle.</p></div>
+  </div>
+
+  <h2 class="section-title" data-i18n="shotsTitle">Screenshots</h2>
+  <p class="section-sub" data-i18n="shotsSub">Swipe to see more</p>
+  <div class="shots">
+    <figure><img src="img/s1-en.jpg" data-src-en="img/s1-en.jpg" data-src-es="img/s1-es.jpg" alt="" loading="lazy" width="540" height="960"><figcaption data-i18n="c1">Swallow everything the tide uncovers</figcaption></figure>
+    <figure><img src="img/s2-en.jpg" data-src-en="img/s2-en.jpg" data-src-es="img/s2-es.jpg" alt="" loading="lazy" width="540" height="960"><figcaption data-i18n="c2">Only its lightning touches the creatures</figcaption></figure>
+    <figure><img src="img/s3-en.jpg" data-src-en="img/s3-en.jpg" data-src-es="img/s3-es.jpg" alt="" loading="lazy" width="540" height="960"><figcaption data-i18n="c3">Land on the beach and defend the shrine</figcaption></figure>
+    <figure><img src="img/s4-en.jpg" data-src-en="img/s4-en.jpg" data-src-es="img/s4-es.jpg" alt="" loading="lazy" width="540" height="960"><figcaption data-i18n="c4">Face the Kraken in the Galleon Trench</figcaption></figure>
+    <figure><img src="img/s5-en.jpg" data-src-en="img/s5-en.jpg" data-src-es="img/s5-es.jpg" alt="" loading="lazy" width="540" height="960"><figcaption data-i18n="c5">Port Galerna, your home between storms</figcaption></figure>
+    <figure><img src="img/s6-en.jpg" data-src-en="img/s6-en.jpg" data-src-es="img/s6-es.jpg" alt="" loading="lazy" width="540" height="960"><figcaption data-i18n="c6">Open chests with the odds always in view</figcaption></figure>
+  </div>
+
+  <h2 class="section-title" data-i18n="introTitle">Watch the gameplay</h2>
+  <p class="section-sub" data-i18n="introSub">30 seconds</p>
+  <div class="intro-video">
+    <video controls playsinline muted preload="none" poster="img/preview-poster.jpg" width="444" height="960">
+      <source src="img/preview.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <h2 class="section-title" data-i18n="featTitle">Features</h2>
+  <div class="features">
+    <div class="card feature"><div class="k">4</div><h3 data-i18n="f1t">Wild isles</h3><p data-i18n="f1p">Each with its own sea, its waves and a boss on the beach. The first arc closes against the Kraken. More isles are on the way.</p></div>
+    <div class="card feature"><div class="k">20</div><h3 data-i18n="f2t">Abilities</h3><p data-i18n="f2p">The old scribe creates them from the scroll pages you find, for the waterspout and for your champion.</p></div>
+    <div class="card feature"><div class="k">∞</div><h3 data-i18n="f3t">Open Tides</h3><p data-i18n="f3p">After the Kraken, endless rounds where each tide rises higher.</p></div>
+    <div class="card feature"><div class="k">3→1</div><h3 data-i18n="f4t">Merge chests</h3><p data-i18n="f4p">Three alike fuse into a better one. Odds always visible, a pity counter and no timers.</p></div>
+    <div class="card feature"><div class="k">⚓</div><h3 data-i18n="f5t">A port full of life</h3><p data-i18n="f5p">The smith forges your gear, the harbour master sends you on missions and the merchant octopus buys your loot.</p></div>
+    <div class="card feature"><div class="k">✦</div><h3 data-i18n="f6t">At your own pace</h3><p data-i18n="f6p">No energy, no lives and no pop-up offers. Plays offline, no account needed.</p></div>
+  </div>
+
+  <h2 class="section-title" data-i18n="faqTitle">FAQ</h2>
+  <div class="card">
+    <details><summary data-i18n="q1">Is it free?</summary><p data-i18n="a1">Yes. Reward videos are always optional and tell you the reward first. Banners only appear in the port menus, never while you play, and a full-screen ad may appear after some expeditions, with a cap. A one-time "Remove ads" purchase removes banners and full-screen ads.</p></details>
+    <details><summary data-i18n="q2">Can I play offline?</summary><p data-i18n="a2">Yes. The game works without a connection and needs no account.</p></details>
+    <details><summary data-i18n="q3">Which languages?</summary><p data-i18n="a3">English and Spanish.</p></details>
+    <details><summary data-i18n="q4">When does it launch?</summary><p data-i18n="a4">Soon on iPhone and Android. Follow us to know the launch day.</p></details>
+  </div>
+
+  <section class="contact">
+    <p class="muted"><a href="privacy.html" data-i18n="privacy">Privacy policy</a></p>
+    <p><span data-i18n="support">Support</span>: <a href="mailto:unosrandomstv@gmail.com">unosrandomstv@gmail.com</a></p>
+    <div class="socials">
+      <a href="https://www.youtube.com/@unosrandoms_games" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@unosrandoms_games" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/unosrandoms_games/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://discord.gg/aYCfAEBq9X" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </section>
+
+  <footer>© 2026 UnosRandomsGames</footer>
+</main>
+
+<script>
+(function () {
+  var T = {
+    es: {
+      docTitle: "Tragamar · Tideswallow — UnosRandomsGames",
+      title: "Tragamar",
+      alt: "Tideswallow en inglés",
+      tagline: "Guía una tromba de tormenta, trágate el mar y que tu campeona no caiga.",
+      soon: "Próximamente",
+      heroAlt: "La tromba frente al Kraken",
+      story: "Eres un <em>semidiós de los vientos</em>. Desde un peñón de la costa, tu campeona alza el báculo, la tormenta baja del cielo y una tromba marina toca el mar. Trágate los naufragios, fulmina con rayos a las criaturas del abismo y no dejes que tu campeona caiga.",
+      howTitle: "Cómo se juega",
+      howSub: "Cada expedición, cuatro pasos",
+      s1t: "Trágate el mar",
+      s1p: "Guía la tromba con el pulgar: tablones, barriles, cofres y barcos enteros. Cuanto más tragas, más crece.",
+      s2t: "Lee la marea",
+      s2p: "En bajamar el mar descubre cofres y deja varados a los piratas. En pleamar llegan los barcos de los chamanes a sorber tu tromba.",
+      s3t: "Defiende la playa",
+      s3p: "Las criaturas emergen del abismo y caminan hacia la orilla. Con un toque bajas a la arena con báculo, rayos y galernas.",
+      s4t: "Lleva el botín a casa",
+      s4p: "De vuelta en Puerto Galerna, fusiona cofres, crea habilidades con páginas de pergamino y prepárate para la siguiente isla.",
+      shotsTitle: "Capturas",
+      shotsSub: "Desliza para ver más",
+      c1: "Trágate todo lo que descubre la marea",
+      c2: "Solo sus rayos tocan a las criaturas",
+      c3: "Baja a la playa y defiende el santuario",
+      c4: "Enfréntate al Kraken en la Fosa del Galeón",
+      c5: "Puerto Galerna, tu casa entre tormentas",
+      c6: "Abre cofres con las probabilidades a la vista",
+      introTitle: "Mira cómo se juega",
+      introSub: "30 segundos",
+      featTitle: "Características",
+      f1t: "Islas salvajes",
+      f1p: "Cada una con su mar, sus oleadas y un jefe en la playa. El primer arco se cierra contra el Kraken. Más islas en camino.",
+      f2t: "Habilidades",
+      f2p: "El viejo escriba las crea con las páginas de pergamino que encuentras, para la tromba y para tu campeona.",
+      f3t: "Mareas abiertas",
+      f3p: "Después del Kraken, rondas sin fin en las que cada marea sube más.",
+      f4t: "Fusiona cofres",
+      f4p: "Tres iguales se fusionan en uno mejor. Probabilidades siempre a la vista, contador de suerte y sin temporizadores.",
+      f5t: "Un puerto lleno de vida",
+      f5p: "La herrera te forja el equipo, la capitana del puerto te manda misiones y el pulpo mercader te compra el botín.",
+      f6t: "A tu ritmo",
+      f6p: "Sin energía, sin vidas y sin ofertas emergentes. Se juega sin conexión y sin cuenta.",
+      faqTitle: "Preguntas frecuentes",
+      q1: "¿Es gratis?",
+      a1: "Sí. Los vídeos con premio son siempre opcionales y te dicen antes la recompensa. El banner sale solo en los menús del puerto, nunca mientras juegas, y tras algunas expediciones puede salir un anuncio a pantalla completa, con tope. La compra única «Quitar anuncios» quita el banner y los anuncios a pantalla completa.",
+      q2: "¿Se puede jugar sin conexión?",
+      a2: "Sí. El juego funciona sin conexión y no necesita cuenta.",
+      q3: "¿En qué idiomas está?",
+      a3: "Español e inglés.",
+      q4: "¿Cuándo sale?",
+      a4: "Pronto en iPhone y Android. Síguenos para saber el día del lanzamiento.",
+      privacy: "Política de privacidad",
+      support: "Soporte"
+    }
+  };
+  var EN = { docTitle: document.title };
+  var nodes = document.querySelectorAll("[data-i18n]");
+  nodes.forEach(function (n) { EN[n.getAttribute("data-i18n")] = n.innerHTML; });
+  var altNodes = document.querySelectorAll("[data-i18n-alt]");
+  EN.heroAlt = "The waterspout facing the Kraken";
+  T.en = EN;
+
+  function apply(lang) {
+    var t = T[lang] || EN;
+    nodes.forEach(function (n) { var k = n.getAttribute("data-i18n"); if (t[k]) n.innerHTML = t[k]; });
+    altNodes.forEach(function (n) { var k = n.getAttribute("data-i18n-alt"); if (t[k]) n.setAttribute("alt", t[k]); });
+    document.querySelectorAll("img[data-src-" + lang + "]").forEach(function (img) {
+      var s = img.getAttribute("data-src-" + lang); if (img.getAttribute("src") !== s) img.setAttribute("src", s);
+    });
+    document.title = t.docTitle;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+    });
+    try { localStorage.setItem("tw-lang", lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("tw-lang"); } catch (e) {}
+  var nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+  apply(saved === "es" || saved === "en" ? saved : (nav === "es" ? "es" : "en"));
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-set-lang")); });
+  });
+})();
+</script>
+</body>
+</html>
