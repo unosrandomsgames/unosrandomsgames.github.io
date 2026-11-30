@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Página del juego y enlace de descarga. STORE.live=true solo cuando las dos fichas estén publicadas. Sin cookies ni analítica. -->
+<title>Cazador Pillado · Cheeky Hunter — UnosRandomsGames</title>
+<meta name="description" content="Cazador Pillado (Cheeky Hunter): perdido de noche en una selva maldita con una linterna, una escopeta y los pantalones de lunares. Gratis en iPhone y Android.">
+<meta property="og:title" content="Cazador Pillado · Cheeky Hunter">
+<meta property="og:description" content="Estoy perdido en una selva maldita con una linterna y los pantalones de lunares. ¡Descárgalo gratis! · I'm lost in a cursed jungle with a flashlight and polka-dot pants. Download it free!">
+<meta property="og:image" content="https://unosrandomsgames.github.io/cheekyhunter/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://unosrandomsgames.github.io/cheekyhunter/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cazador Pillado · Cheeky Hunter">
+<meta name="twitter:description" content="Light up. Shoot. Don't get caught! · ¡Alumbra, dispara y que no te pillen!">
+<meta name="twitter:image" content="https://unosrandomsgames.github.io/cheekyhunter/img/og.jpg">
+<meta name="theme-color" content="#05090b">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #05090b; --panel: #0d1a16; --jade: #3fe0a0; --jade-2: #1f9e72; --gold: #ffd25a; --beam: #fff1c2;
+    --text: #eef5ef; --muted: #a3b8ad; --red: #e0453a; --line: rgba(63, 224, 160, 0.28); --line-2: rgba(163, 184, 173, 0.30);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; padding: 0 16px; color: var(--text);
+    background: radial-gradient(700px 520px at 75% 0%, rgba(255, 241, 194, 0.10), transparent 60%),
+                linear-gradient(180deg, #0b1713 0%, var(--bg) 45%, #020405 100%) fixed, var(--bg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 22px 0 64px; }
+  a { color: var(--jade); } a:hover { color: var(--gold); }
+  h1, h2, h3 { line-height: 1.2; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; flex-wrap: wrap; }
+  .topbar > a { text-decoration: none; color: var(--muted); }
+  .langsw a { color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 12px; text-decoration: none; margin-left: 4px; }
+  .langsw a[aria-current="true"] { color: var(--bg); background: var(--jade); border-color: var(--jade); font-weight: 700; }
+  .hero { position: relative; overflow: hidden; margin-top: 16px; border-radius: 22px; border: 1px solid var(--line);
+    background: radial-gradient(120% 90% at 80% 15%, #1d2b1f 0%, #0b1511 55%, #040807 100%);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6); display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 12px; }
+  .hero::before { /* cono de linterna */
+    content: ""; position: absolute; left: 8%; top: 58%; width: 900px; height: 420px; transform-origin: 0 50%;
+    background: conic-gradient(from 72deg at 0 50%, transparent 0deg, rgba(255, 241, 194, 0.16) 14deg, rgba(255, 241, 194, 0.05) 30deg, transparent 36deg);
+    animation: sweep 9s ease-in-out infinite alternate; pointer-events: none; }
+  @keyframes sweep { from { transform: rotate(-14deg); } to { transform: rotate(10deg); } }
+  .eyes { position: absolute; width: 26px; height: 8px; pointer-events: none; animation: blink 5s infinite; }
+  .eyes::before, .eyes::after { content: ""; position: absolute; top: 0; width: 8px; height: 8px; border-radius: 50%;
+    background: #ff4a2e; box-shadow: 0 0 10px #ff4a2e; }
+  .eyes::before { left: 0; } .eyes::after { right: 0; }
+  .e1 { left: 6%; top: 14%; } .e2 { left: 44%; top: 82%; animation-delay: 1.7s; } .e3 { left: 88%; top: 8%; animation-delay: 3.1s; }
+  @keyframes blink { 0%, 92%, 100% { opacity: 1; } 94% { opacity: 0; } }
+  .hero-text { position: relative; z-index: 1; padding: 36px 8px 36px 32px; }
+  .hero-text img.icon { width: 112px; height: 112px; border-radius: 26px; display: block; box-shadow: 0 0 0 1px var(--line), 0 0 40px rgba(255, 74, 46, 0.35); }
+  .hero h1 { margin: 18px 0 0; font-size: clamp(40px, 8vw, 72px); font-weight: 900; color: var(--gold);
+    text-shadow: 0 3px 0 #3a2a05, 0 0 28px rgba(255, 210, 90, 0.35); }
+  .hero .alt { margin: 4px 0 0; color: var(--muted); font-size: 15px; letter-spacing: 0.04em; }
+  .hero .sub { margin: 14px 0 0; font-size: clamp(17px, 2.3vw, 21px); color: #e0ece3; max-width: 30em; }
+  .badges { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); background: #000;
+    border: 1px solid var(--line-2); border-radius: 12px; padding: 9px 16px; min-width: 190px; }
+  .badge:hover { border-color: var(--jade); color: var(--text); }
+  .badge small { display: block; font-size: 11px; color: var(--muted); line-height: 1.1; }
+  .badge strong { display: block; font-size: 18px; line-height: 1.15; }
+  .badge svg { width: 26px; height: 26px; flex: 0 0 auto; fill: currentColor; }
+  .soon { font-weight: 800; color: var(--bg); background: linear-gradient(90deg, var(--gold), #f0a93a); border-radius: 999px; padding: 6px 14px; }
+  .qr { display: none; margin-top: 18px; align-items: center; gap: 14px; color: var(--muted); font-size: 14px; }
+  .qr img { width: 112px; height: 112px; border-radius: 10px; background: #fff; padding: 6px; }
+  .desktop .qr { display: flex; }
+  .hero-art { position: relative; z-index: 1; margin: 0; padding: 24px 24px 24px 0; display: flex; justify-content: center; }
+  .hero-art img { width: 100%; max-width: 340px; height: auto; aspect-ratio: 1320 / 2868; object-fit: cover; display: block;
+    border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+  .story { text-align: center; font-size: clamp(18px, 2.5vw, 22px); max-width: 40em; margin: 44px auto 0; color: #e0ece3; }
+  .story em { color: var(--gold); font-style: normal; font-weight: 700; }
+  .section-title { text-align: center; margin: 56px 0 6px; font-size: clamp(24px, 4vw, 32px); }
+  .section-sub { text-align: center; color: var(--muted); margin: 0 0 22px; }
+  .card { background: linear-gradient(180deg, rgba(18, 36, 29, 0.92), rgba(10, 22, 18, 0.92)); border: 1px solid var(--line-2); border-radius: 16px; padding: 20px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .step .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(63, 224, 160, 0.12);
+    border: 2px solid var(--jade); color: var(--jade); font-weight: 800; }
+  .step h3 { margin: 10px 0 6px; color: var(--jade); font-size: 19px; } .step p { margin: 0; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding: 6px 4px 16px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: center; }
+  .shots img { height: min(460px, 72vh); width: auto; aspect-ratio: 1320 / 2868; display: block; border-radius: 16px;
+    border: 1px solid var(--line-2); background: var(--panel); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+  .video { display: flex; justify-content: center; }
+  .video video { width: min(320px, 100%); height: auto; aspect-ratio: 886 / 1920; border-radius: 22px; border: 1px solid var(--line); background: #000; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; }
+  .feature .k { font-size: 32px; font-weight: 800; color: var(--gold); line-height: 1; }
+  .feature h3 { margin: 8px 0 4px; font-size: 19px; } .feature p { margin: 0; color: #d2e2d7; }
+  details { border-bottom: 1px solid var(--line-2); padding: 12px 0; } details:last-child { border-bottom: 0; }
+  details summary { cursor: pointer; font-weight: 700; } details p { margin: 8px 0 0; color: var(--muted); }
+  .contact { text-align: center; margin-top: 40px; } .contact p { margin: 6px 0; }
+  .socials { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+  .socials a { border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 14px; text-decoration: none; color: var(--text); }
+  .muted { color: var(--muted); } footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 40px; }
+  [lang="en"] .es, [lang="es"] .en { display: none; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero-text { padding: 28px 22px 4px; } .hero-art { padding: 8px 22px 26px; } }
+  @media (prefers-reduced-motion: reduce) { .hero::before, .eyes { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a href="../">← UnosRandomsGames</a>
+    <nav class="langsw" aria-label="Idioma · Language">
+      <a href="?lang=es" data-lang="es" aria-current="true">ES</a><a href="?lang=en" data-lang="en">EN</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <span class="eyes e1"></span><span class="eyes e2"></span><span class="eyes e3"></span>
+    <div class="hero-text">
+      <img class="icon" src="icon.png" alt="" width="112" height="112">
+      <h1><span class="es">Cazador Pillado</span><span class="en">Cheeky Hunter</span></h1>
+      <p class="alt"><span class="es">Cheeky Hunter en inglés</span><span class="en">Cazador Pillado in Spanish</span></p>
+      <p class="sub"><span class="es">¡Alumbra, dispara y que no te pillen! Perdido de noche en una selva maldita con una linterna, una escopeta y los pantalones de lunares.</span><span class="en">Light up. Shoot. Don't get caught! Lost at night in a cursed jungle with a flashlight, a shotgun and polka-dot pants.</span></p>
+      <!-- Sin JavaScript se ven las dos insignias (CA-SH-05). -->
+      <div class="badges" id="badges">
+        <a class="badge" id="ios" href="https://apps.apple.com/app/id6840778569" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.9-1.1-2.9-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+          <span><small class="es">Descárgalo en el</small><small class="en">Download on the</small><strong>App Store</strong></span>
+        </a>
+        <a class="badge" id="android" href="https://play.google.com/store/apps/details?id=com.unosrandomsgames.cheekyhunter" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.7-9.8L3.6 2.2zm10.8 10.9 2.8 2.8-11.5 6.5c-.4.2-.8.3-1.2.2l9.9-9.5zm0-2.2L4.5 1.3c.4-.1.8 0 1.2.2l11.5 6.5-2.8 2.9zm3.8 4.3 3-1.7c.9-.5.9-1.9 0-2.4l-3-1.7-3.1 3 3.1 2.8z"/></svg>
+          <span><small class="es">Disponible en</small><small class="en">Get it on</small><strong>Google Play</strong></span>
+        </a>
+        <span class="soon" id="soon" hidden><span class="es">Próximamente</span><span class="en">Coming soon</span></span>
+      </div>
+      <div class="qr"><img src="img/qr.png" alt="QR" width="112" height="112"><span><span class="es">Escanéalo con el móvil para descargarlo.</span><span class="en">Scan it with your phone to download.</span></span></div>
+    </div>
+    <figure class="hero-art"><img class="es" src="img/hero-es.jpg" alt="Tito alumbra la selva con la linterna" width="1320" height="2868"><img class="en" src="img/hero-en.jpg" alt="Tito lights up the jungle with his flashlight" width="1320" height="2868"></figure>
+  </section>
+
+  <p class="story"><span class="es">Eres <em>Tito Bronco</em>, cazador chulito y presidente del Club de Caza Bigote Dorado. Te llevaste «de recuerdo» un ídolo de jade, estornudaste… y ahora la selva no deja de ser de noche y todo lo que tiene colmillos va a por ti. Alumbra, dispara, abre las puertas de jade y escapa antes de que algo te pille con los pantalones bajados (censurado, claro).</span><span class="en">You are <em>Tito Bronco</em>, a cocky hunter and president of the Golden Mustache Hunting Club. You took a jade idol "as a souvenir", sneezed… and now the jungle is stuck in the night and everything with fangs is after you. Light up, shoot, open the jade doors and get out before something catches you with your pants down (censored, of course).</span></p>
+
+  <h2 class="section-title"><span class="es">Cómo se juega</span><span class="en">How to play</span></h2>
+  <div class="steps">
+    <div class="card step"><span class="n">1</span><h3><span class="es">Alumbra</span><span class="en">Light up</span></h3><p><span class="es">A oscuras solo ves ojos. La linterna enseña lo que acecha… y gasta pila.</span><span class="en">In the dark you only see eyes. The flashlight shows what lurks… and drains the battery.</span></p></div>
+    <div class="card step"><span class="n">2</span><h3><span class="es">Dispara</span><span class="en">Shoot</span></h3><p><span class="es">Escopeta de corredera, recarga a mano y una voltereta para cuando se lanzan.</span><span class="en">Pump shotgun, manual reload and a roll for when they pounce.</span></p></div>
+    <div class="card step"><span class="n">3</span><h3><span class="es">Abre las puertas</span><span class="en">Open the doors</span></h3><p><span class="es">Cada puerta de jade es un puzle. Si fallas, la pieza del ídolo se rompe.</span><span class="en">Every jade door is a puzzle. Fail and the idol piece breaks.</span></p></div>
+    <div class="card step"><span class="n">4</span><h3><span class="es">Que no te pillen</span><span class="en">Don't get caught</span></h3><p><span class="es">Si te pillan, gag cómico (censurado) y a reintentar la zona con un toque.</span><span class="en">If they catch you, a comic gag (censored) and one tap to retry the zone.</span></p></div>
+  </div>
+
+  <h2 class="section-title"><span class="es">Capturas</span><span class="en">Screenshots</span></h2>
+  <div class="shots">
+    <figure><img class="es" src="img/s1-es.jpg" alt="" loading="lazy" width="1320" height="2868"><img class="en" src="img/s1-en.jpg" alt="" loading="lazy" width="1320" height="2868"></figure>
+    <figure><img class="es" src="img/s2-es.jpg" alt="" loading="lazy" width="1320" height="2868"><img class="en" src="img/s2-en.jpg" alt="" loading="lazy" width="1320" height="2868"></figure>
+    <figure><img class="es" src="img/s3-es.jpg" alt="" loading="lazy" width="1320" height="2868"><img class="en" src="img/s3-en.jpg" alt="" loading="lazy" width="1320" height="2868"></figure>
+    <figure><img class="es" src="img/s4-es.jpg" alt="" loading="lazy" width="1320" height="2868"><img class="en" src="img/s4-en.jpg" alt="" loading="lazy" width="1320" height="2868"></figure>
+    <figure><img class="es" src="img/s5-es.jpg" alt="" loading="lazy" width="1320" height="2868"><img class="en" src="img/s5-en.jpg" alt="" loading="lazy" width="1320" height="2868"></figure>
+    <figure><img class="es" src="img/s6-es.jpg" alt="" loading="lazy" width="1320" height="2868"><img class="en" src="img/s6-en.jpg" alt="" loading="lazy" width="1320" height="2868"></figure>
+  </div>
+
+  <h2 class="section-title"><span class="es">Mira cómo se juega</span><span class="en">Watch the gameplay</span></h2>
+  <p class="section-sub">30 s</p>
+  <div class="video"><video class="es" controls playsinline muted preload="none" poster="img/preview-poster.jpg" width="444" height="960"><source src="img/preview-es.mp4" type="video/mp4"></video><video class="en" controls playsinline muted preload="none" poster="img/preview-poster.jpg" width="444" height="960"><source src="img/preview-en.mp4" type="video/mp4"></video></div>
+
+  <h2 class="section-title"><span class="es">Características</span><span class="en">Features</span></h2>
+  <div class="features">
+    <div class="card feature"><div class="k">6</div><h3><span class="es">Mundos y jefes</span><span class="en">Worlds and bosses</span></h3><p><span class="es">Selva, ciénaga, pico, cuevas de ámbar, río fantasma y templo de jade, cada uno con su jefe y sus ataques avisados.</span><span class="en">Jungle, swamp, peak, amber caves, ghost river and jade temple, each with its boss and telegraphed attacks.</span></p></div>
+    <div class="card feature"><div class="k">48</div><h3><span class="es">Expediciones</span><span class="en">Expeditions</span></h3><p><span class="es">Una historia en viñetas, tres estrellas por expedición, reto diario y Selva sin fin.</span><span class="en">A comic-strip story, three stars per expedition, a daily challenge and the Endless Jungle.</span></p></div>
+    <div class="card feature"><div class="k">11</div><h3><span class="es">Disfraces ridículos</span><span class="en">Ridiculous costumes</span></h3><p><span class="es">Pirata de barato, mago de feria, astronauta de saldo… y calzones a juego.</span><span class="en">Bargain pirate, fairground wizard, budget astronaut… and matching undies.</span></p></div>
+    <div class="card feature"><div class="k">✦</div><h3><span class="es">A tu ritmo</span><span class="en">At your own pace</span></h3><p><span class="es">Sin energía, sin vidas y sin ofertas emergentes. Sin conexión y sin cuenta.</span><span class="en">No energy, no lives and no pop-up offers. Offline, no account needed.</span></p></div>
+  </div>
+
+  <h2 class="section-title"><span class="es">Preguntas frecuentes</span><span class="en">FAQ</span></h2>
+  <div class="card">
+    <details><summary><span class="es">¿Es gratis?</span><span class="en">Is it free?</span></summary><p><span class="es">Sí. Los vídeos con premio son siempre opcionales y dicen antes qué dan. El banner sale solo en los menús, nunca mientras juegas, y tras algunas expediciones puede salir un anuncio a pantalla completa, con tope. Las monedas del juego se ganan jugando: no se venden. La única compra es «Quitar anuncios», que quita el banner y los anuncios a pantalla completa.</span><span class="en">Yes. Reward videos are always optional and show the reward first. The banner only appears in menus, never while you play, and a full-screen ad may appear after some expeditions, with a cap. In-game coins are earned by playing: they are not sold. The only purchase is "Remove ads", which removes the banner and full-screen ads.</span></p></details>
+    <details><summary><span class="es">¿Para qué edad es?</span><span class="en">What age is it for?</span></summary><p><span class="es">Recomendado a partir de 12 años: humor pícaro de dibujos animados, siempre censurado, y violencia de dibujos sin sangre.</span><span class="en">Recommended for ages 12 and up: cheeky cartoon humour, always censored, and bloodless cartoon violence.</span></p></details>
+    <details><summary><span class="es">¿Se puede jugar sin conexión?</span><span class="en">Can I play offline?</span></summary><p><span class="es">Sí. Funciona sin conexión y no necesita cuenta.</span><span class="en">Yes. It works offline and needs no account.</span></p></details>
+    <details><summary><span class="es">¿En qué idiomas está?</span><span class="en">Which languages?</span></summary><p><span class="es">Español e inglés.</span><span class="en">English and Spanish.</span></p></details>
+  </div>
+
+  <section class="contact">
+    <p class="muted"><a href="privacy.html"><span class="es">Política de privacidad</span><span class="en">Privacy policy</span></a></p>
+    <p><span class="es">Soporte</span><span class="en">Support</span>: <a href="mailto:unosrandomstv@gmail.com">unosrandomstv@gmail.com</a></p>
+    <div class="socials">
+      <a href="https://www.youtube.com/@unosrandoms_games" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@unosrandoms_games" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://discord.gg/aYCfAEBq9X" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </section>
+  <footer>© 2026 UnosRandomsGames</footer>
+</main>
+
+<script>
+/* Enlace inteligente (GDD §10.4): iPhone/iPad → App Store; Android → Google Play; escritorio → las dos insignias + QR.
+   Sin cookies ni almacenamiento: el idioma sale de ?lang= o del navegador. Con ?stay=1 nunca redirige (para ver la página). */
+(function () {
+  var STORE = {
+    live: false, // PONER true SOLO cuando las dos fichas estén publicadas
+    ios: "https://apps.apple.com/app/id6840778569",
+    android: "https://play.google.com/store/apps/details?id=com.unosrandomsgames.cheekyhunter"
+  };
+  var q = new URLSearchParams(location.search);
+  var lang = q.get("lang") || ((navigator.language || "es").slice(0, 2).toLowerCase() === "es" ? "es" : "en");
+  if (lang !== "es" && lang !== "en") lang = "en";
+  document.documentElement.lang = lang;
+  document.title = lang === "es" ? "Cazador Pillado · Cheeky Hunter — UnosRandomsGames" : "Cheeky Hunter · Cazador Pillado — UnosRandomsGames";
+  document.querySelectorAll("[data-lang]").forEach(function (a) { a.setAttribute("aria-current", String(a.getAttribute("data-lang") === lang)); });
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  document.getElementById("ios").href = STORE.ios;
+  document.getElementById("android").href = STORE.android;
+  if (!STORE.live) {
+    document.getElementById("ios").hidden = true;
+    document.getElementById("android").hidden = true;
+    document.getElementById("soon").hidden = false;
+    return;
+  }
+  if (q.get("stay") !== "1" && (ios || android)) { location.replace(ios ? STORE.ios : STORE.android); return; }
+  if (ios) document.getElementById("android").hidden = true;
+  else if (android) document.getElementById("ios").hidden = true;
+  else document.body.classList.add("desktop");
+})();
+</script>
+</body>
+</html>
