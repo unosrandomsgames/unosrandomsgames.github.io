@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Página del juego y enlace de descarga. Cada tienda se activa por separado en STORE. Sin cookies ni analítica. -->
+<title>Chispa en Cadena · Spark Chain — UnosRandomsGames</title>
+<meta name="description" content="Chispa en Cadena (Spark Chain): un toque, una cadena de orbes de cristal que estalla. Encuentra la cadena más larga y devuelve la luz a seis reinos. Gratis en iPhone y Android.">
+<meta property="og:title" content="Chispa en Cadena · Spark Chain">
+<meta property="og:description" content="Un toque. Una cadena de cristal. ¿Encuentras la más larga? · One tap. One crystal chain. Can you find the longest?">
+<meta property="og:image" content="https://unosrandomsgames.com/sparkchain/img/shot1.jpg">
+<meta property="og:url" content="https://unosrandomsgames.com/sparkchain/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0418">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg: #0b0418; --panel: #160a2c; --gold: #ffd98a; --aqua: #3fe3ff; --violet: #b06cff; --text: #f3ecff; --muted: #b9aed3; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0 16px; color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(800px 600px at 80% -10%, rgba(176,108,255,.25), transparent 60%),
+                radial-gradient(700px 500px at 0% 30%, rgba(63,227,255,.12), transparent 60%), var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 0 64px; }
+  a { color: var(--aqua); }
+  .top { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .top a { color: var(--muted); text-decoration: none; margin-left: 10px; }
+  .hero { margin-top: 18px; padding: 32px; border-radius: 24px; background: linear-gradient(160deg, #1d0f3a, #0d0620);
+    border: 1px solid rgba(255,217,138,.25); display: grid; grid-template-columns: 1fr 260px; gap: 24px; align-items: center; }
+  .hero img.icon { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 0 40px rgba(176,108,255,.5); }
+  h1 { margin: 14px 0 4px; font-size: clamp(36px, 7vw, 64px); color: var(--gold); text-shadow: 0 0 28px rgba(255,217,138,.35); line-height: 1.1; }
+  .tag { font-size: 20px; color: var(--muted); margin: 0 0 18px; }
+  .stores { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 14px; font-weight: 700; text-decoration: none; background: var(--gold); color: #2a1600; }
+  .btn.soon { background: #2a1d44; color: var(--muted); }
+  .hero .shot { width: 100%; border-radius: 18px; border: 1px solid rgba(255,255,255,.12); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  .card { background: var(--panel); border-radius: 18px; padding: 18px; border: 1px solid rgba(255,255,255,.08); }
+  .card h3 { margin: 0 0 6px; color: var(--gold); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+  .shots img { width: 100%; border-radius: 16px; border: 1px solid rgba(255,255,255,.1); }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
+  [hidden] { display: none !important; }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .grid, .shots { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../">UnosRandomsGames</a><span><a href="privacy.html">Privacidad · Privacy</a></span></div>
+  <section class="hero">
+    <div>
+      <img class="icon" src="icon.png" alt="Spark Chain icon">
+      <h1>Chispa en Cadena<br><span style="font-size:.55em;color:var(--text)">Spark Chain</span></h1>
+      <p class="tag">Un toque. Una cadena de cristal. ¿Encuentras la más larga?<br><span style="font-size:.85em">One tap. One crystal chain. Can you find the longest?</span></p>
+      <div class="stores">
+        <a class="btn soon" id="ios">iPhone: próximamente · coming soon</a>
+        <a class="btn soon" id="android">Android: próximamente · coming soon</a>
+      </div>
+    </div>
+    <img class="shot" src="img/shot1.jpg" alt="Gameplay">
+  </section>
+  <section class="grid">
+    <div class="card"><h3>Un toque · One tap</h3>Las chispas que se tocan estallan en cadena. Un solo toque por nivel: piensa bien dónde.<br><em>Touching sparks blow up in a chain. One tap per level: think it through.</em></div>
+    <div class="card"><h3>6 reinos · 6 realms</h3>90 niveles, jefes, una historia y orbes nuevos: prisma, nova, piedra, gemelo y hielo.<br><em>90 levels, bosses, a story and new orbs: prism, nova, stone, twin and ice.</em></div>
+    <div class="card"><h3>Gratis · Free</h3>Reto diario, expedición, estilos de orbe y logros. Con anuncios opcionales y compra «Quitar anuncios».<br><em>Daily challenge, expedition, orb styles and achievements. Optional ads and a "Remove ads" purchase.</em></div>
+  </section>
+  <section class="shots"><img src="img/shot1.jpg" alt=""><img src="img/shot2.jpg" alt=""><img src="img/shot3.jpg" alt=""></section>
+  <footer>© 2026 UnosRandomsGames · <a href="mailto:unosrandomstv@gmail.com">unosrandomstv@gmail.com</a> · <a href="privacy.html">Privacidad · Privacy</a></footer>
+</main>
+<script>
+  // Tiendas: se activan al publicar (live=true + url). Sin cookies ni analítica.
+  var STORE = { ios: { live: false, url: "" }, android: { live: false, url: "" } };
+  ["ios", "android"].forEach(function (k) {
+    var a = document.getElementById(k);
+    if (STORE[k].live) { a.href = STORE[k].url; a.className = "btn"; a.textContent = k === "ios" ? "App Store" : "Google Play"; }
+  });
+</script>
+</body>
+</html>
