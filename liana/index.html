@@ -67,7 +67,7 @@
 </main>
 <script>
   // Tiendas: se activan al publicar (live=true + url). Sin cookies ni analítica.
-  var STORE = { ios: { live: false, url: "" }, android: { live: false, url: "" } };
+  var STORE = { ios: { live: true, url: "https://apps.apple.com/app/id6842039887" }, android: { live: false, url: "" } };
   ["ios", "android"].forEach(function (k) {
     var a = document.getElementById(k);
     if (STORE[k].live) { a.href = STORE[k].url; a.className = "btn"; a.textContent = k === "ios" ? "App Store" : "Google Play"; }
