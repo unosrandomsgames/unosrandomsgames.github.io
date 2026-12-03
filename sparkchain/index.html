@@ -3,75 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Página del juego y enlace de descarga. Cada tienda se activa por separado en STORE. Sin cookies ni analítica. -->
 <title>Chispa en Cadena · Spark Chain — UnosRandomsGames</title>
-<meta name="description" content="Chispa en Cadena (Spark Chain): un toque, una cadena de orbes de cristal que estalla. Encuentra la cadena más larga y devuelve la luz a seis reinos. Gratis en iPhone y Android.">
-<meta property="og:title" content="Chispa en Cadena · Spark Chain">
-<meta property="og:description" content="Un toque. Una cadena de cristal. ¿Encuentras la más larga? · One tap. One crystal chain. Can you find the longest?">
-<meta property="og:image" content="https://unosrandomsgames.com/sparkchain/img/shot1.jpg">
+<meta name="description" content="Un toque, una cadena de orbes de cristal que estalla. 90 niveles en seis reinos, gratis en iPhone. · One tap, one exploding chain of crystal orbs.">
+<link rel="canonical" href="https://unosrandomsgames.com/sparkchain/">
+<meta property="og:title" content="Chispa en Cadena · Spark Chain — UnosRandomsGames">
+<meta property="og:description" content="Un toque, una cadena de orbes de cristal que estalla. 90 niveles en seis reinos, gratis en iPhone. · One tap, one exploding chain of crystal orbs.">
+<meta property="og:image" content="https://unosrandomsgames.com/sparkchain/img/og.jpg">
 <meta property="og:url" content="https://unosrandomsgames.com/sparkchain/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0b0418">
-<link rel="icon" href="icon.png">
-<style>
-  :root { --bg: #0b0418; --panel: #160a2c; --gold: #ffd98a; --aqua: #3fe3ff; --violet: #b06cff; --text: #f3ecff; --muted: #b9aed3; color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body { margin: 0; padding: 0 16px; color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: radial-gradient(800px 600px at 80% -10%, rgba(176,108,255,.25), transparent 60%),
-                radial-gradient(700px 500px at 0% 30%, rgba(63,227,255,.12), transparent 60%), var(--bg); }
-  main { max-width: 980px; margin: 0 auto; padding: 24px 0 64px; }
-  a { color: var(--aqua); }
-  .top { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
-  .top a { color: var(--muted); text-decoration: none; margin-left: 10px; }
-  .hero { margin-top: 18px; padding: 32px; border-radius: 24px; background: linear-gradient(160deg, #1d0f3a, #0d0620);
-    border: 1px solid rgba(255,217,138,.25); display: grid; grid-template-columns: 1fr 260px; gap: 24px; align-items: center; }
-  .hero img.icon { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 0 40px rgba(176,108,255,.5); }
-  h1 { margin: 14px 0 4px; font-size: clamp(36px, 7vw, 64px); color: var(--gold); text-shadow: 0 0 28px rgba(255,217,138,.35); line-height: 1.1; }
-  .tag { font-size: 20px; color: var(--muted); margin: 0 0 18px; }
-  .stores { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 12px 20px; border-radius: 14px; font-weight: 700; text-decoration: none; background: var(--gold); color: #2a1600; }
-  .btn.soon { background: #2a1d44; color: var(--muted); }
-  .hero .shot { width: 100%; border-radius: 18px; border: 1px solid rgba(255,255,255,.12); }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
-  .card { background: var(--panel); border-radius: 18px; padding: 18px; border: 1px solid rgba(255,255,255,.08); }
-  .card h3 { margin: 0 0 6px; color: var(--gold); }
-  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
-  .shots img { width: 100%; border-radius: 16px; border: 1px solid rgba(255,255,255,.1); }
-  footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
-  [hidden] { display: none !important; }
-  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .grid, .shots { grid-template-columns: 1fr; } }
-</style>
+<meta property="og:site_name" content="UnosRandomsGames">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0618">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/logo-180.png">
+<link rel="preload" href="../assets/ChakraPetch-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<meta name="apple-itunes-app" content="app-id=6841654468">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Spark Chain", "alternateName": "Chispa en Cadena", "operatingSystem": "iOS", "applicationCategory": "GameApplication", "url": "https://unosrandomsgames.com/sparkchain/", "image": "https://unosrandomsgames.com/sparkchain/icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "installUrl": "https://apps.apple.com/app/id6841654468"}</script>
+<!-- Sin cookies ni analítica. El idioma sale de ?lang= o del navegador. -->
+<script>(function(){var q=new URLSearchParams(location.search).get("lang");var l=q||((navigator.language||"es").slice(0,2).toLowerCase()==="es"?"es":"en");document.documentElement.lang=l==="es"?"es":"en"})()</script>
 </head>
-<body>
-<main>
-  <div class="top"><a href="../">UnosRandomsGames</a><span><a href="privacy.html">Privacidad · Privacy</a></span></div>
-  <section class="hero">
-    <div>
-      <img class="icon" src="icon.png" alt="Spark Chain icon">
-      <h1>Chispa en Cadena<br><span style="font-size:.55em;color:var(--text)">Spark Chain</span></h1>
-      <p class="tag">Un toque. Una cadena de cristal. ¿Encuentras la más larga?<br><span style="font-size:.85em">One tap. One crystal chain. Can you find the longest?</span></p>
-      <div class="stores">
-        <a class="btn soon" id="ios">iPhone: próximamente · coming soon</a>
-        <a class="btn soon" id="android">Android: próximamente · coming soon</a>
-      </div>
-    </div>
-    <img class="shot" src="img/shot1.jpg" alt="Gameplay">
-  </section>
-  <section class="grid">
-    <div class="card"><h3>Un toque · One tap</h3>Las chispas que se tocan estallan en cadena. Un solo toque por nivel: piensa bien dónde.<br><em>Touching sparks blow up in a chain. One tap per level: think it through.</em></div>
-    <div class="card"><h3>6 reinos · 6 realms</h3>90 niveles, jefes, una historia y orbes nuevos: prisma, nova, piedra, gemelo y hielo.<br><em>90 levels, bosses, a story and new orbs: prism, nova, stone, twin and ice.</em></div>
-    <div class="card"><h3>Gratis · Free</h3>Reto diario, expedición, estilos de orbe y logros. Con anuncios opcionales y compra «Quitar anuncios».<br><em>Daily challenge, expedition, orb styles and achievements. Optional ads and a "Remove ads" purchase.</em></div>
-  </section>
-  <section class="shots"><img src="img/shot1.jpg" alt=""><img src="img/shot2.jpg" alt=""><img src="img/shot3.jpg" alt=""></section>
-  <footer>© 2026 UnosRandomsGames · <a href="mailto:unosrandomstv@gmail.com">unosrandomstv@gmail.com</a> · <a href="privacy.html">Privacidad · Privacy</a></footer>
+<body style="--world:#c9a2ff;--bg:linear-gradient(180deg,#4a2796,#1a0c3d 88%,#0b0618)">
+<div class="game-hero">
+<a class="skip" href="#main"><span class="es">Ir al contenido</span><span class="en" lang="en">Skip to content</span></a>
+<header class="wrap bar">
+  <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="38"><span class="wordmark">UnosRandomsGames</span></a>
+  <nav aria-label="Principal · Main"><a href="../#juegos"><span class="es">Juegos</span><span class="en" lang="en">Games</span></a><a href="../#pronto"><span class="es">Próximamente</span><span class="en" lang="en">Coming soon</span></a><a href="../#comunidad"><span class="es">Comunidad</span><span class="en" lang="en">Community</span></a></nav>
+  <div class="lang" role="group" aria-label="Idioma · Language"><a href="?lang=es" data-lang="es" hreflang="es">ES</a><a href="?lang=en" data-lang="en" hreflang="en">EN</a></div>
+</header>
+<div class="wrap hero-in">
+  <div>
+    <img class="icon" src="../assets/icon-sparkchain.jpg" alt="" width="104" height="104">
+    <h1><span class="es">Chispa en Cadena</span><span class="en" lang="en">Spark Chain</span></h1>
+    <p class="lead" style="margin:20px 0 28px;font-size:21px"><span class="es">Un toque. Una cadena de cristal. ¿Encuentras la más larga?</span><span class="en" lang="en">One tap. One crystal chain. Can you find the longest?</span></p>
+    <div class="actions"><a class="btn" href="https://apps.apple.com/app/id6841654468"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.9-1.1-2.9-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span class="es">Descargar en la App Store</span><span class="en" lang="en">Get it on the App Store</span></a></div>
+    <p class="status"><span class="es">Gratis. Android: próximamente.</span><span class="en" lang="en">Free. Android: coming soon.</span></p>
+  </div>
+  <div class="phone"><video class="es" controls muted playsinline preload="none" poster="../assets/sparkchain-es.jpg" width="444" height="960"><source src="img/preview-es.mp4" type="video/mp4"></video><video class="en" controls muted playsinline preload="none" poster="../assets/sparkchain-en.jpg" width="444" height="960"><source src="img/preview-en.mp4" type="video/mp4"></video></div>
+</div>
+</div>
+<main id="main">
+<section><div class="wrap"><p class="story"><span class="es">La Niebla Gris ha apagado todos los orbes del mundo de Lumen. Ayuda a Lumi, una pequeña guardiana con un gran farolillo, a reencender seis reinos, cadena a cadena.</span><span class="en" lang="en">The Grey Mist has dimmed every orb in the world of Lumen. Help Lumi, a tiny guardian with a big lantern, relight six realms one chain at a time.</span></p></div></section>
+<section style="padding-top:0"><div class="wrap"><h2 class="big"><span class="es">Cómo se juega</span><span class="en" lang="en">How to play</span></h2>
+  <ol class="how"><li><h3><span class="es">Lee el tablero</span><span class="en" lang="en">Read the board</span></h3><p><span class="es">Los orbes que se tocan forman una cadena. Todo tablero tiene solución.</span><span class="en" lang="en">Orbs that touch form a chain. Every board has a solution.</span></p></li><li><h3><span class="es">Toca una vez</span><span class="en" lang="en">Tap once</span></h3><p><span class="es">Tienes un solo toque por nivel. Piensa bien dónde.</span><span class="en" lang="en">You get a single tap per level. Think it through.</span></p></li><li><h3><span class="es">Mira la cascada</span><span class="en" lang="en">Watch the cascade</span></h3><p><span class="es">Prismas, novas y orbes gemelos hacen que la cadena llegue más lejos.</span><span class="en" lang="en">Prisms, novas and twin orbs carry the chain further.</span></p></li></ol></div></section>
+<section style="padding:0 0 64px" aria-label="Capturas · Screenshots"><div class="strip" tabindex="0"><img class="es" src="img/s1-es.jpg" alt="" loading="lazy" width="560" height="1217"><img class="es" src="img/s2-es.jpg" alt="" loading="lazy" width="560" height="1217"><img class="es" src="img/s3-es.jpg" alt="" loading="lazy" width="560" height="1217"><img class="es" src="img/s4-es.jpg" alt="" loading="lazy" width="560" height="1217"><img class="es" src="img/s5-es.jpg" alt="" loading="lazy" width="560" height="1217"><img class="es" src="img/s6-es.jpg" alt="" loading="lazy" width="560" height="1217"><img class="en" src="img/s1-en.jpg" alt="" loading="lazy" width="560" height="1217"><img class="en" src="img/s2-en.jpg" alt="" loading="lazy" width="560" height="1217"><img class="en" src="img/s3-en.jpg" alt="" loading="lazy" width="560" height="1217"><img class="en" src="img/s4-en.jpg" alt="" loading="lazy" width="560" height="1217"><img class="en" src="img/s5-en.jpg" alt="" loading="lazy" width="560" height="1217"><img class="en" src="img/s6-en.jpg" alt="" loading="lazy" width="560" height="1217"></div></section>
+<section class="deal"><div class="wrap" style="display:block"><h2 class="big"><span class="es">Qué trae</span><span class="en" lang="en">What's inside</span></h2>
+  <dl class="facts"><div><dt><span class="es">90 niveles, 6 reinos</span><span class="en" lang="en">90 levels, 6 realms</span></dt><dd><span class="es">Cada reino tiene su música y un Guardián Gris al final.</span><span class="en" lang="en">Each realm has its own music and a Grey Guardian at the end.</span></dd></div><div><dt><span class="es">Un reto nuevo cada día</span><span class="en" lang="en">A new challenge every day</span></dt><dd><span class="es">El mismo tablero para todo el mundo, y un modo Expedición con reliquias que cambian las reglas.</span><span class="en" lang="en">The same board for everyone, plus an Expedition mode with relics that change the rules.</span></dd></div><div><dt><span class="es">Estilos que se ganan jugando</span><span class="en" lang="en">Styles you earn by playing</span></dt><dd><span class="es">Estilos de orbe para coleccionar y 20 logros. Las monedas no se venden.</span><span class="en" lang="en">Orb styles to collect and 20 achievements. Coins are never sold.</span></dd></div><div><dt><span class="es">Gratis y sin conexión</span><span class="en" lang="en">Free and offline</span></dt><dd><span class="es">Lleva anuncios. Una única compra, «Quitar anuncios», elimina el banner y los de pantalla completa.</span><span class="en" lang="en">It has ads. A single purchase, “Remove ads”, removes the banner and full-screen ads.</span></dd></div></dl></div></section>
+<section><div class="wrap"><div class="actions"><a class="btn" href="https://apps.apple.com/app/id6841654468"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.9-1.1-2.9-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span class="es">Descargar en la App Store</span><span class="en" lang="en">Get it on the App Store</span></a><a class="btn line" href="../#juegos"><span class="es">Ver los demás juegos</span><span class="en" lang="en">See our other games</span></a></div>
+  <p class="mail"><span class="es">¿Algo no funciona? Escríbenos a</span><span class="en" lang="en">Something not working? Write to us at</span> <a href="mailto:unosrandomstv@gmail.com">unosrandomstv@gmail.com</a> <span class="es">o cuéntanoslo en</span><span class="en" lang="en">or tell us on</span> <a href="https://discord.gg/aYCfAEBq9X" rel="noopener">Discord</a>.</p></div></section>
 </main>
+<footer class="foot"><div class="wrap">
+  <div>© 2026 UnosRandomsGames<br><a href="mailto:unosrandomstv@gmail.com">unosrandomstv@gmail.com</a></div>
+  <div><span class="es">Política de privacidad de cada juego</span><span class="en" lang="en">Privacy policy for each game</span><ul><li><a href="../cheekyhunter/privacy.html"><span class="es">Cazador Pillado</span><span class="en" lang="en">Cheeky Hunter</span></a></li><li><a href="../sparkchain/privacy.html"><span class="es">Chispa en Cadena</span><span class="en" lang="en">Spark Chain</span></a></li><li><a href="../liana/privacy.html"><span class="es">Liana</span><span class="en" lang="en">Liana</span></a></li><li><a href="../runic-rebound/privacy.html"><span class="es">Runic Rebound</span><span class="en" lang="en">Runic Rebound</span></a></li><li><a href="../saltlight/privacy.html"><span class="es">Faro de Sal</span><span class="en" lang="en">Saltlight</span></a></li><li><a href="../tideswallow/privacy.html"><span class="es">Tragamar</span><span class="en" lang="en">Tideswallow</span></a></li></ul></div>
+</div></footer>
 <script>
-  // Tiendas: se activan al publicar (live=true + url). Sin cookies ni analítica.
-  var STORE = { ios: { live: true, url: "https://apps.apple.com/app/id6841654468" }, android: { live: false, url: "" } };
-  ["ios", "android"].forEach(function (k) {
-    var a = document.getElementById(k);
-    if (STORE[k].live) { a.href = STORE[k].url; a.className = "btn"; a.textContent = k === "ios" ? "App Store" : "Google Play"; }
-  });
+var L=document.documentElement.lang;
+document.querySelectorAll("[data-lang]").forEach(function(a){a.setAttribute("aria-current",String(a.dataset.lang===L))});
+document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute("href");if(a.dataset.lang||/^(https?:|mailto:|#)/.test(h))return;var p=h.split("#"),u=p[0]||"./";a.setAttribute("href",u+(u.indexOf("?")<0?"?":"&")+"lang="+L+(p[1]?"#"+p[1]:""))});
 </script>
 </body>
 </html>
