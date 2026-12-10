@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saltlight · Faro de Sal — UnosRandomsGames</title>
-<meta name="description" content="Saltlight (Faro de Sal): defend the lighthouse, forge weapons and lead your village against the grey tide. Coming soon to iOS and Android.">
+<meta name="description" content="Saltlight (Faro de Sal): defend the lighthouse, forge weapons and lead your village against the grey tide. Out now on Google Play for Android; coming soon to iPhone.">
 <meta property="og:title" content="Saltlight · Faro de Sal">
-<meta property="og:description" content="Defend the lighthouse, forge weapons and lead your village against the tide. Coming soon to iOS and Android.">
+<meta property="og:description" content="Defend the lighthouse, forge weapons and lead your village against the tide. Out now on Google Play.">
 <meta property="og:image" content="https://unosrandomsgames.com/saltlight/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -85,6 +85,8 @@
   .soon { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .soon .label { font-weight: 800; color: var(--bg); background: linear-gradient(90deg, var(--amber), var(--amber-2));
     border-radius: 999px; padding: 6px 14px; letter-spacing: 0.02em; }
+  .soon a.cta { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; font-size: 17px; text-decoration: none; }
+  .soon a.cta svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
   .chip { border: 1px solid var(--slate-2); color: var(--cream); border-radius: 999px; padding: 5px 14px; font-size: 14px;
     background: rgba(15, 22, 32, 0.6); }
   .hero-art { position: relative; z-index: 1; margin: 0; padding: 24px 24px 24px 0; display: flex; justify-content: center; }
@@ -162,9 +164,8 @@
       <p class="alt" data-i18n="alt">Faro de Sal in Spanish</p>
       <p class="sub" data-i18n="tagline">Defend the lighthouse, forge weapons and lead your village against the grey tide.</p>
       <div class="soon">
-        <span class="label" data-i18n="soon">Coming soon</span>
-        <span class="chip">iOS</span>
-        <span class="chip">Android</span>
+        <a class="label cta" href="https://play.google.com/store/apps/details?id=com.unosrandomsgames.saltlight" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.02 13.3l-3.92 2.22-3.52-3.5 3.55-3.52 3.89 2.2a1.49 1.49 0 0 1 0 2.6zM1.34.92a1.49 1.49 0 0 0-.11.57v21.02c0 .22.04.42.12.6L12.5 12.03 1.34.92zm12.2 10.07l3.26-3.24L3.45.2a1.47 1.47 0 0 0-.95-.18l11.04 10.97zm0 2.07l-11 10.93c.3.04.61-.02.9-.18l13.33-7.54-3.23-3.21z"/></svg><span data-i18n="ctaPlay">Get it on Google Play</span></a>
+        <span class="chip" data-i18n="iosSoon">iPhone: coming soon</span>
       </div>
     </div>
     <figure class="hero-art">
@@ -220,7 +221,7 @@
     <details><summary data-i18n="q1">Is it free?</summary><p data-i18n="a1">Yes. Video ads are always optional, never interrupt a wave and give you a reward. There are no in-app purchases.</p></details>
     <details><summary data-i18n="q2">Can I play offline?</summary><p data-i18n="a2">Yes. The game works without a connection and needs no account.</p></details>
     <details><summary data-i18n="q3">Which languages?</summary><p data-i18n="a3">English and Spanish.</p></details>
-    <details><summary data-i18n="q4">When does it launch?</summary><p data-i18n="a4">Soon on iPhone and Android. Follow us to know the launch day.</p></details>
+    <details><summary data-i18n="q4">Where can I get it?</summary><p data-i18n="a4">It is out now, free, on Google Play for Android. iPhone: coming soon; follow us to know the day.</p></details>
   </div>
 
   <section class="contact">
@@ -245,6 +246,8 @@
       alt: "Saltlight en inglés",
       tagline: "Defiende el faro, forja armas y lidera tu aldea contra la marea gris.",
       soon: "Próximamente",
+      ctaPlay: "Descargar en Google Play",
+      iosSoon: "iPhone: próximamente",
       heroAlt: "Los héroes de Faro de Sal ante el faro",
       story: "Una costa de salinas, un faro de piedra y una marea gris que sube cada noche. Eres la <em>farera</em>: si la luz se apaga, la aldea cae.",
       howTitle: "Cómo se juega",
@@ -290,8 +293,8 @@
       a2: "Sí. El juego funciona sin conexión y no necesita cuenta.",
       q3: "¿En qué idiomas está?",
       a3: "Español e inglés.",
-      q4: "¿Cuándo sale?",
-      a4: "Pronto en iPhone y Android. Síguenos para saber el día del lanzamiento.",
+      q4: "¿Dónde lo descargo?",
+      a4: "Ya está gratis en Google Play para Android. iPhone: próximamente; síguenos para saber el día.",
       privacy: "Política de privacidad",
       support: "Soporte"
     }

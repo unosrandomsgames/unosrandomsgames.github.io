@@ -91,6 +91,7 @@ h2.big { font-size: clamp(32px, 4.4vw, 54px); letter-spacing: -.03em; }
   .world .phone { grid-column: 2; grid-row: 1 / 4; width: 100%; margin: 0; align-self: start; }
 }
 .rr { --bg: linear-gradient(180deg, #5b1560, #14062a 78%); }
+.sl { --bg: linear-gradient(180deg, #3c4a60, #10161f 78%); }
 .cm { --bg: linear-gradient(180deg, #6b3a1f, #2a1244 78%); }
 .ch { --bg: linear-gradient(180deg, #14533d, #061410 78%); }
 .sc { --bg: linear-gradient(180deg, #4a2796, #160a35 78%); }
